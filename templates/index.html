@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Data Entry - {{ college_name }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <!-- Left Logo -->
+                <img src="{{ url_for('static', filename='images/sbgi_logo.png') }}" alt="SBGI Logo"
+                    class="college-logo">
+
+                <!-- Center Text -->
+                <div class="header-text">
+                    <p class="parent-org">{{ college_parent_org }}</p>
+                    <h1 class="college-main-name">{{ college_name }}</h1>
+                    <p class="college-departments">{{ college_departments }}</p>
+                    <p class="college-approvals">{{ college_approvals }}</p>
+                    <p class="college-affiliation">{{ college_affiliation }}</p>
+                    <p class="college-subtitle">{{ college_subtitle }}</p>
+                </div>
+
+                <!-- Right NAAC Badge -->
+                <img src="{{ url_for('static', filename='images/naac_badge.png') }}" alt="NAAC Accredited"
+                    class="naac-badge">
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="form-card">
+                <h2 class="form-title">Students Data Form</h2>
+
+                <!-- Success Message -->
+                <div id="successMessage" class="alert alert-success" style="display: none;">
+                    <strong>Success!</strong> Student data has been submitted successfully.
+                </div>
+
+                <!-- Error Message -->
+                <div id="errorMessage" class="alert alert-error" style="display: none;">
+                    <strong>Error!</strong>
+                    <ul id="errorList"></ul>
+                </div>
+
+                <!-- Student Entry Form -->
+                <form id="studentForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="prn_number">P.R.N. Number <span class="required">*</span></label>
+                            <input type="text" id="prn_number" name="prn_number" class="form-control" required
+                                maxlength="14">
+                            <span class="error-text" id="error_prn_number"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="abc_id">ABC ID <span class="required">*</span></label>
+                            <input type="text" id="abc_id" name="abc_id" class="form-control" required maxlength="12"
+                                pattern="\d{12}">
+                            <span class="error-text" id="error_abc_id"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="student_name">Name of Student <span class="required">*</span></label>
+                            <input type="text" id="student_name" name="student_name"
+                                class="form-control uppercase-input" required>
+                            <span class="error-text" id="error_student_name"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="mother_name">Mother Name <span class="required">*</span></label>
+                            <input type="text" id="mother_name" name="mother_name" class="form-control uppercase-input"
+                                required>
+                            <span class="error-text" id="error_mother_name"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="branch">Branch <span class="required">*</span></label>
+                            <select id="branch" name="branch" class="form-control" required>
+                                <option value="">Select Branch</option>
+                                {% for branch in branches %}
+                                <option value="{{ branch }}">{{ branch }}</option>
+                                {% endfor %}
+                            </select>
+                            <span class="error-text" id="error_branch"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="class">Class <span class="required">*</span></label>
+                            <select id="class" name="class" class="form-control" required>
+                                <option value="">Select Class</option>
+                                {% for cls in classes %}
+                                <option value="{{ cls }}">{{ cls }}</option>
+                                {% endfor %}
+                            </select>
+                            <span class="error-text" id="error_class"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="student_phone">Students Phone <span class="required">*</span></label>
+                            <input type="tel" id="student_phone" name="student_phone" class="form-control" required
+                                pattern="[0-9]{10}" maxlength="10">
+                            <span class="error-text" id="error_student_phone"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="parent_phone">Parent Phone <span class="required">*</span></label>
+                            <input type="tel" id="parent_phone" name="parent_phone" class="form-control" required
+                                pattern="[0-9]{10}" maxlength="10">
+                            <span class="error-text" id="error_parent_phone"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">E-Mail ID <span class="required">*</span></label>
+                            <input type="email" id="email" name="email" class="form-control" required>
+                            <span class="error-text" id="error_email"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="birthdate">Birthdate <span class="required">*</span></label>
+                            <input type="text" id="birthdate" name="birthdate" class="form-control" required
+                                placeholder="DD/MM/YYYY">
+                            <span class="error-text" id="error_birthdate"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary" id="submitBtn">
+                            <span class="btn-text">Submit Student Data</span>
+                            <span class="btn-loader" style="display: none;">Submitting...</span>
+                        </button>
+                        <button type="reset" class="btn btn-secondary">Clear Form</button>
+                    </div>
+                </form>
+
+                <!-- Admin Login Link -->
+                <div class="admin-link">
+                    <a href="{{ url_for('login') }}" class="link">Admin Login - View All Records</a>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2026 {{ college_name }}. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/validation.js') }}"></script>
+</body>
+
+</html>

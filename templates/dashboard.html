@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Records Dashboard - {{ college_name }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <!-- Left Logo -->
+                <img src="{{ url_for('static', filename='images/sbgi_logo.png') }}" alt="SBGI Logo"
+                    class="college-logo">
+
+                <!-- Center Text -->
+                <div class="header-text">
+                    <p class="parent-org">{{ college_parent_org }}</p>
+                    <h1 class="college-main-name">{{ college_name }}</h1>
+                    <p class="college-departments">{{ college_departments }}</p>
+                    <p class="college-approvals">{{ college_approvals }}</p>
+                    <p class="college-affiliation">{{ college_affiliation }}</p>
+                    <p class="college-subtitle">{{ college_subtitle }}</p>
+                </div>
+
+                <!-- Right NAAC Badge -->
+                <img src="{{ url_for('static', filename='images/naac_badge.png') }}" alt="NAAC Accredited"
+                    class="naac-badge">
+            </div>
+            <div class="header-actions">
+                <span class="user-info">Welcome, {{ user.full_name }}</span>
+                <a href="{{ url_for('logout') }}" class="btn btn-logout">Logout</a>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="dashboard-card">
+                <div class="dashboard-header">
+                    <h2 class="form-title">Student Records Dashboard</h2>
+                    <div class="dashboard-stats">
+                        <span class="stat-badge">Total Students: <strong>{{ total_count }}</strong></span>
+                    </div>
+                </div>
+
+                <!-- Filter and Actions -->
+                <div class="dashboard-actions">
+                    <div class="filter-section">
+                        <div class="filter-group">
+                            <label for="branchFilter">Filter by Branch:</label>
+                            <select id="branchFilter" class="form-control" onchange="filterByBranch()">
+                                <option value="">All Branches</option>
+                                {% for branch in branches %}
+                                <option value="{{ branch }}" {% if selected_branch==branch %}selected{% endif %}>{{
+                                    branch }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="search-box">
+                            <input type="text" id="searchInput" class="form-control"
+                                placeholder="Search by PRN, Name, or Email...">
+                        </div>
+                    </div>
+                    <div class="action-buttons">
+                        <button onclick="exportToExcel()" class="btn btn-secondary">
+                            <span>📊 Export to Excel</span>
+                        </button>
+                        <button onclick="refreshData()" class="btn btn-secondary">
+                            <span>🔄 Refresh</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Students Table -->
+                <div class="table-container">
+                    <table class="data-table" id="studentsTable">
+                        <thead>
+                            <tr>
+                                <th>Sr. No.</th>
+                                <th>PRN Number</th>
+                                <th>ABC ID</th>
+                                <th>Student Name</th>
+                                <th>Mother Name</th>
+                                <th>Branch</th>
+                                <th>Class</th>
+                                <th>Student Phone</th>
+                                <th>Parent Phone</th>
+                                <th>Email</th>
+                                <th>Birthdate</th>
+                                <th>Created At</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% if students %}
+                            {% for student in students %}
+                            <tr>
+                                <td>{{ loop.index }}</td>
+                                <td><strong>{{ student.prn_number }}</strong></td>
+                                <td>{{ student.abc_id }}</td>
+                                <td>{{ student.student_name }}</td>
+                                <td>{{ student.mother_name }}</td>
+                                <td>{{ student.branch }}</td>
+                                <td>{{ student.class }}</td>
+                                <td>{{ student.student_phone }}</td>
+                                <td>{{ student.parent_phone }}</td>
+                                <td><a href="mailto:{{ student.email }}">{{ student.email }}</a></td>
+                                <td>{{ student.birthdate }}</td>
+                                <td>{{ student.created_at[:16] }}</td>
+                                <td>
+                                    <button class="btn btn-delete delete-btn" data-student-id="{{ student.id }}"
+                                        data-student-name="{{ student.student_name }}" title="Delete Record">
+                                        🗑️ Delete
+                                    </button>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                            {% else %}
+                            <tr>
+                                <td colspan="13" class="no-data">No student records found</td>
+                            </tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Back to Form Link -->
+                <div class="admin-link">
+                    <a href="{{ url_for('index') }}" class="link">← Back to Student Entry Form</a>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2026 {{ college_name }}. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+
+</html>
